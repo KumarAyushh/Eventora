@@ -12,4 +12,9 @@ const otpSchema = z.object({
     action: z.enum(["account_verification", "event_booking"]),
 })
 
-module.exports = {registerSchema, otpSchema};
+const loginSchema = z.object({
+    email: z.string().email().trim().toLowerCase(),
+    password: z.string().min(6),
+})
+
+module.exports = {registerSchema, otpSchema, loginSchema};
